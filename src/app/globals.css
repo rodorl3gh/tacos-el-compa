@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+/* =============================================
+   TEMA TACOS EL COMPITA — Mexican Folk Dark
+   ============================================= */
+:root {
+  --brand-primary: #F4C542;
+  --brand-primary-dark: #D4A832;
+  --brand-primary-light: #F7D970;
+  --brand-bg: #161616;
+  --brand-bg-card: #1B1B1B;
+  --brand-bg-card-hover: #222222;
+  --brand-text: #FFFFFF;
+  --brand-text-secondary: #B3B3B3;
+  --brand-text-muted: #707070;
+  --brand-accent-red: #C62828;
+  --brand-accent-green: #169B62;
+  --brand-accent-orange: #F58220;
+  --brand-accent-turquoise: #00A8A8;
+  --brand-accent-purple: #7B2CBF;
+  --brand-accent-pink: #E91E63;
+  --brand-accent-lime: #8BC34A;
+  --brand-border: #2A2A2A;
+  --brand-border-light: #3A3A3A;
+}
+
+/* =============================================
+   RESET & BASE
+   ============================================= */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--brand-bg);
+  color: var(--brand-text);
+  font-family: "Montserrat", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--brand-border); border-radius: 10px; }
+
+/* =============================================
+   WOOD TEXTURE BACKGROUND
+   ============================================= */
+.bg-wood {
+  background-color: var(--brand-bg);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 255, 255, 0.008) 2px,
+      rgba(255, 255, 255, 0.008) 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 40px,
+      rgba(255, 255, 255, 0.012) 40px,
+      rgba(255, 255, 255, 0.012) 41px
+    );
+}
+
+/* =============================================
+   CARDS & COMPONENTS
+   ============================================= */
+.menu-card {
+  background: var(--brand-bg-card);
+  border: 1px solid var(--brand-border);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.menu-card:hover {
+  transform: translateY(-4px);
+  background: var(--brand-bg-card-hover);
+  border-color: var(--brand-primary);
+  box-shadow: 0 12px 40px rgba(244, 197, 66, 0.08);
+}
+
+.glass-card {
+  background: var(--brand-bg-card);
+  border: 1px solid var(--brand-border);
+  border-radius: 1.25rem;
+}
+
+/* =============================================
+   BUTTONS
+   ============================================= */
+.btn-primary {
+  background: var(--brand-primary);
+  color: #161616;
+  padding: 0.75rem 1.75rem;
+  border-radius: 1rem;
+  font-weight: 700;
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+}
+.btn-primary:hover {
+  background: var(--brand-primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(244, 197, 66, 0.35);
+}
+.btn-primary:active { transform: translateY(0); }
+
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--brand-primary);
+  color: var(--brand-primary);
+  padding: 0.625rem 1.5rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.btn-outline:hover {
+  background: var(--brand-primary);
+  color: #161616;
+}
+
+/* =============================================
+   BADGES
+   ============================================= */
+.badge-yellow {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: var(--brand-primary);
+  color: #161616;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-red {
+  background: var(--brand-accent-red);
+  color: white;
+}
+.badge-green {
+  background: var(--brand-accent-green);
+  color: white;
+}
+.badge-orange {
+  background: var(--brand-accent-orange);
+  color: white;
+}
+.badge-turquoise {
+  background: var(--brand-accent-turquoise);
+  color: white;
+}
+
+/* =============================================
+   ANIMATIONS
+   ============================================= */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(244, 197, 66, 0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(244, 197, 66, 0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-8px) rotate(2deg); }
+  75% { transform: translateY(-4px) rotate(-1deg); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes bounce-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-fade-up { animation: fadeInUp 0.5s ease-out forwards; }
+.animate-slide-right { animation: slideInRight 0.3s ease-out; }
+.animate-scale-in { animation: scaleIn 0.3s ease-out; }
+.animate-float { animation: float 4s ease-in-out infinite; }
+.animate-bounce-slow { animation: bounce-slow 2s ease-in-out infinite; }
+
+.stagger-1 { animation-delay: 0.05s; opacity: 0; }
+.stagger-2 { animation-delay: 0.1s; opacity: 0; }
+.stagger-3 { animation-delay: 0.15s; opacity: 0; }
+.stagger-4 { animation-delay: 0.2s; opacity: 0; }
+.stagger-5 { animation-delay: 0.25s; opacity: 0; }
+
+/* =============================================
+   CATEGORY COLOR STRIPS
+   ============================================= */
+.cat-strip-clasicos {
+  background: linear-gradient(90deg, var(--brand-accent-orange), var(--brand-accent-red));
+}
+.cat-strip-especialidades {
+  background: linear-gradient(90deg, var(--brand-accent-purple), var(--brand-accent-pink));
+}
+.cat-strip-extras {
+  background: linear-gradient(90deg, var(--brand-accent-turquoise), var(--brand-accent-green));
+}
+.cat-strip-bebidas {
+  background: linear-gradient(90deg, var(--brand-accent-green), var(--brand-accent-lime));
+}
+
+/* =============================================
+   SCROLLBAR HIDE
+   ============================================= */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
