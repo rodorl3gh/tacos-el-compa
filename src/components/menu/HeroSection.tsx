@@ -1,6 +1,10 @@
+import Hero3D from "./Hero3D";
+
 export default function HeroSection() {
   return (
     <section className="relative overflow-hidden bg-[var(--brand-bg)] border-b border-[var(--brand-border)]">
+      <Hero3D />
+      <div className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(90deg,var(--brand-bg)_0%,rgba(22,22,22,0.92)_34%,rgba(22,22,22,0.45)_58%,transparent_82%)]" />
       {/* Decorative Mexican elements */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         {/* Top-right decorative */}
@@ -26,7 +30,7 @@ export default function HeroSection() {
         </svg>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 relative z-10">
         <div className="max-w-2xl">
           <span className="inline-block px-3 py-1 rounded-full bg-[var(--brand-accent-red)]/15 text-[var(--brand-accent-red)] text-xs font-bold mb-4 uppercase tracking-wider">
             Taquería Tradicional

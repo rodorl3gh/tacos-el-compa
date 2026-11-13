@@ -224,3 +224,10 @@ body {
    ============================================= */
 .scrollbar-hide::-webkit-scrollbar { display: none; }
 .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* =============================================
+   HERO 3D
+   ============================================= */
+@media (max-width: 640px) {
+  #hero3d { display: none; }
+}
